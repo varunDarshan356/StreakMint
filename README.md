@@ -1,7 +1,9 @@
 📒 SreakMint
+
 A modern weekly habit tracking web application built with React, TypeScript, and Vite. It allows users to create multiple habits, track daily progress across a week, and visualize streaks in a clean dark-themed UI.
 
 ✨ Features
+
 🧭 Header Section
 * App title: StreakMint
 * Daily progress tracker:
@@ -29,6 +31,7 @@ A modern weekly habit tracking web application built with React, TypeScript, and
     * Clears input after submission
 
 🗂 Habit Tracking System
+
 Each habit displays:
 * Habit name 
 * 🔥 Streak indicator (e.g. 🔥 1, 🔥 2)
