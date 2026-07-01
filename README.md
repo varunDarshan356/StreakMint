@@ -1,75 +1,85 @@
-# React + TypeScript + Vite
+📒 SreakMint
+A modern weekly habit tracking web application built with React, TypeScript, and Vite. It allows users to create multiple habits, track daily progress across a week, and visualize streaks in a clean dark-themed UI.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+✨ Features
+🧭 Header Section
+* App title: StreakMint
+* Daily progress tracker:
+    * Example: 2 / 2
+    * Updates dynamically based on completed habits for the current day
 
-Currently, two official plugins are available:
+📅 Weekly View
+* Displays current week range
+* Week structure:
+    * Monday → Sunday layout
+* Each habit is aligned with the same weekly grid
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+⬅️➡️ Week Navigation
+* Prev button
+    * Navigate to previous weeks
+* Next button
+    * Navigate forward week-by-week
+    * ❌ Disabled when reaching the current week (prevents future navigation)
 
-## React Compiler
+✍️ Add Habit
+* Input field:
+    * Placeholder: New habit...
+* Add Habit button
+    * Adds a new habit to the tracker
+    * Clears input after submission
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+🗂 Habit Tracking System
+Each habit displays:
+* Habit name 
+* 🔥 Streak indicator (e.g. 🔥 1, 🔥 2)
+* Weekly grid (Mon → Sun)
+Each day cell shows:
+* Date label
+* Completion status
+🟣 UI States
+* 🟣 Highlighted → completed day
+* ⚫ Grey → inactive / not completed
+* Current selected/active day emphasized visually
 
-Note: This will impact Vite dev & build performances.
+🗑 Delete Habit
+* Each habit row has a Delete button
+* Removes habit permanently from the list
 
-## Expanding the ESLint configuration
+🧠 Core Logic
+* Week is dynamically computed (Monday → Sunday)
+* Navigation is restricted to prevent future weeks
+* Each habit maintains its own completion state per day
+* Progress counter (x / y) reflects:
+    * Number of habits completed today / total habits
+* Streak system tracks consecutive completions per habit
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+🔥 Streak System
+* Each habit displays a fire icon (🔥)
+* Represents consecutive completion count
+* Increases when habit is completed on consecutive tracked days
+* Resets if a day is missed
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+🛠 Tech Stack
+* ⚛️ React
+* 🟦 TypeScript
+* ⚡ Vite
+* 🎨 Tailwind CSS
+  
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+🚀 Getting Started
+# Install dependencies
+npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+# Start development server
+npm run dev
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+# Build for production
+npm run build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+🧩 Notes
+* Supports multiple habits with independent tracking
+* Weekly grid is fully interactive
+* Progress is calculated dynamically per day
+* Future week navigation is locked to current week boundary
+* Designed for fast daily habit logging with minimal friction
